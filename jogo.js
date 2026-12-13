@@ -47,10 +47,10 @@ function embaralha(a, semente) {
 }
 const mod = (a, n) => ((a % n) + n) % n;
 const MODOS = {
-  classico: { nome: 'Clássico', sub: 'Compare as pistas', titulo: 'Adivinhe quem é o personagem de hoje', pool: P },
-  bordao:   { nome: 'Bordão', sub: 'Quem disse isso?', titulo: 'De quem é essa fala?', pool: P.filter(p => p.bordao) },
-  silhueta: { nome: 'Silhueta', sub: 'Só o contorno', titulo: 'De quem é essa silhueta?', pool: P },
-  borrao:   { nome: 'Borrão', sub: 'Desfocado', titulo: 'Quem está nessa foto borrada?', pool: P }
+  classico: { max: 5, nome: 'Clássico', sub: 'Compare as pistas', titulo: 'Adivinhe quem é o personagem de hoje', pool: P },
+  bordao:   { max: 3, nome: 'Bordão', sub: 'Quem disse isso?', titulo: 'De quem é essa fala?', pool: P.filter(p => p.bordao) },
+  silhueta: { max: 4, nome: 'Silhueta', sub: 'Só o contorno', titulo: 'De quem é essa silhueta?', pool: P },
+  borrao:   { max: 4, nome: 'Borrão', sub: 'Desfocado', titulo: 'Quem está nessa foto borrada?', pool: P }
 };
 function sorteado(modo, dia) {
   const pool = MODOS[modo].pool, n = pool.length;
@@ -62,7 +62,7 @@ function sorteado(modo, dia) {
 }
 
 /* ---------- salvar ---------- */
-const CHAVE = 'clubexdle.v1';
+const CHAVE = 'clubexdle.v2';
 let salvo = {};
 try { salvo = JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch (e) { salvo = {}; }
 const grava = () => { try { localStorage.setItem(CHAVE, JSON.stringify(salvo)); } catch (e) { /* sem armazenamento: joga sem salvar */ } };
@@ -109,36 +109,31 @@ function monta() {
   const m = MODOS[modo], s = partida(), a = alvo();
   $('#titulo').textContent = m.titulo;
   document.querySelectorAll('.modo').forEach(b => b.setAttribute('aria-current', b.dataset.modo === modo));
-  $('#aviso').textContent = treino ? 'Treino livre: não conta nas estatísticas.'
-    : s.palpites.length ? `Tentativas: ${s.palpites.length}` : (modo === 'classico' ? 'Escreva o nome de qualquer personagem para começar.' : 'Um palpite errado revela um pouco mais.');
+  const restam = m.max - s.palpites.length;
+  $('#aviso').textContent = (treino ? 'Treino livre · ' : '') + (s.fim ? `${s.palpites.length} de ${m.max} tentativas` : restam === 1 ? 'Última chance!' : `Restam ${restam} de ${m.max} tentativas`);
+  const vidas = $('#vidas'); vidas.replaceChildren();
+  for (let i = 0; i < m.max; i++) vidas.append(Object.assign(document.createElement('i'), { className: i >= s.palpites.length ? '' : s.palpites[i] === a.id ? 'certo' : 'errado' }));
   $('#treino').textContent = treino ? 'Voltar ao desafio do dia' : 'Treinar sem limite';
   const pista = $('#pista'); pista.replaceChildren(); pista.className = 'pista pista-' + modo;
   const erros = s.palpites.filter(id => id !== a.id).length;
   if (modo === 'bordao') {
     const q = document.createElement('blockquote'); q.textContent = '“' + a.bordao + '”'; pista.append(q);
-    if (a.notaBordao && (erros >= 3 || s.fim)) pista.append(Object.assign(document.createElement('small'), { textContent: a.notaBordao }));
-    else if (erros >= 3) pista.append(Object.assign(document.createElement('small'), { textContent: 'Dica: ' + a.peca + '.' }));
+    const ultima = erros >= m.max - 1;
+    if (a.notaBordao && (ultima || s.fim)) pista.append(Object.assign(document.createElement('small'), { textContent: a.notaBordao }));
+    else if (ultima && !s.fim) pista.append(Object.assign(document.createElement('small'), { textContent: 'Dica: ' + a.peca + '.' }));
   }
   if (modo === 'silhueta' || modo === 'borrao') {
     const q = document.createElement('div'); q.className = 'quadro';
     const d = desenho(a.id);
     if (!s.fim) {
-      if (modo === 'silhueta') { d.style.filter = 'brightness(0)'; d.style.transform = `scale(${Math.max(1, 2.1 - erros * .18)})`; }
-      else d.style.filter = `blur(${Math.max(2, 20 - erros * 2.5)}px)`;
+      if (modo === 'silhueta') { d.style.filter = 'brightness(0)'; d.style.transform = `scale(${Math.max(1, 3 - erros * .55)})`; }
+      else d.style.filter = `blur(${Math.max(8, 28 - erros * 6)}px)` + (erros < m.max - 1 ? ' grayscale(1)' : '');
       q.classList.add('escondido');
     }
     q.append(d); pista.append(q);
   }
-  if (modo === 'classico') {
-    const falta = n => Math.max(0, n - erros);
-    const dicas = [['Dica da fala', 4, a.bordao ? '“' + a.bordao + '”' : 'Não tem bordão.'], ['Dica da peça', 7, a.peca]];
-    if (erros && !s.fim) for (const [nome, n, texto] of dicas) {
-      const d = document.createElement('details'); d.className = 'dica';
-      const sum = document.createElement('summary'); sum.textContent = falta(n) ? `${nome} em ${falta(n)}` : nome;
-      if (falta(n)) { d.classList.add('travada'); sum.addEventListener('click', e => e.preventDefault()); }
-      d.append(sum, Object.assign(document.createElement('p'), { textContent: texto }));
-      pista.append(d);
-    }
+  if (modo === 'classico' && !s.fim && erros >= m.max - 1) {
+    pista.append(Object.assign(document.createElement('p'), { className: 'dica', textContent: 'Dica: ' + a.peca + '.' }));
   }
   $('#busca').hidden = s.fim;
   $('#campo').value = ''; fechaSugestoes();
@@ -186,7 +181,7 @@ function fim(s, a) {
   const n = s.palpites.length, ganhou = s.palpites.includes(a.id);
   const d = document.createElement('div'); d.className = 'retrato'; d.append(desenho(a.id));
   const txt = document.createElement('div');
-  txt.innerHTML = `<h2>${ganhou ? 'Entrou no Clubex!' : 'Era essa a resposta'}</h2><p class="nome"></p><p class="papel"></p><p class="conta">${ganhou ? (n === 1 ? 'De primeira. Muita aura.' : `Você acertou em ${n} tentativas.`) : 'Sem problema, amanhã tem outro.'}</p>`;
+  txt.innerHTML = `<h2>${ganhou ? 'Entrou no Clubex!' : 'Era essa a resposta'}</h2><p class="nome"></p><p class="papel"></p><p class="conta">${ganhou ? (n === 1 ? 'De primeira. Muita aura.' : `Você acertou em ${n} tentativas.`) : 'Acabaram as tentativas.'}</p>`;
   txt.querySelector('.nome').textContent = a.nome; txt.querySelector('.papel').textContent = a.papel;
   const botoes = document.createElement('div'); botoes.className = 'botoes';
   const bt = (t, f, c = '') => { const b = Object.assign(document.createElement('button'), { type: 'button', textContent: t, className: 'btn ' + c }); b.onclick = f; botoes.append(b); return b; };
@@ -207,9 +202,9 @@ function fim(s, a) {
 
 function textoShare(s, a) {
   const linhas = modo === 'classico'
-    ? s.palpites.map(id => COLUNAS.map(c => ({ certo: '🟩', quase: '🟨', errado: '🟥' })[nota(c, porId[id], a).split(' ')[0]]).join('')).reverse().slice(0, 8)
+    ? s.palpites.map(id => COLUNAS.map(c => ({ certo: '🟩', quase: '🟨', errado: '🟥' })[nota(c, porId[id], a).split(' ')[0]]).join('')).reverse()
     : [s.palpites.map(id => id === a.id ? '🟩' : '🟥').join('')];
-  return `Clubexdle ${MODOS[modo].nome} #${numDia() + 1}: ${s.palpites.length} ${s.palpites.length === 1 ? 'tentativa' : 'tentativas'}\n${linhas.join('\n')}\n${location.origin + location.pathname}`;
+  return `Clubexdle ${MODOS[modo].nome} #${numDia() + 1}: ${s.palpites.includes(a.id) ? s.palpites.length : 'X'}/${MODOS[modo].max}\n${linhas.join('\n')}\n${location.origin + location.pathname}`;
 }
 
 function relogio() {
@@ -231,18 +226,23 @@ function chutar(id) {
   const s = partida(), a = alvo();
   if (s.fim || s.palpites.includes(id)) return;
   s.palpites.push(id);
-  if (id === a.id) {
+  const ganhou = id === a.id;
+  if (ganhou || s.palpites.length >= MODOS[modo].max) {
     s.fim = true;
-    if (!treino) registra(s.palpites.length);
+    if (!treino) registra(s.palpites.length, ganhou);
   }
   if (!treino) grava();
   monta();
   palpites(s, a, id);
-  if (s.fim) { festa(); $('#fim').scrollIntoView({ behavior: reduz ? 'auto' : 'smooth', block: 'nearest' }); }
+  let atraso = 0;
+  if (modo === 'classico') { COLUNAS.forEach((col, i) => Som.casa(nota(col, porId[id], a).split(' ')[0], i * .16)); atraso = COLUNAS.length * .16 + .1; }
+  else if (!ganhou && !s.fim) Som.errado();
+  if (s.fim) { if (ganhou) { Som.vitoria(atraso); festa(); } else Som.derrota(atraso); $('#fim').scrollIntoView({ behavior: reduz ? 'auto' : 'smooth', block: 'nearest' }); }
   else $('#campo').focus({ preventScroll: true });
 }
-function registra(n) {
+function registra(n, ganhou) {
   const e = stats(modo), d = numDia();
+  if (!ganhou) { e.seq = 0; return; }
   if (e.ultimo === d) return;
   e.seq = e.ultimo === d - 1 ? e.seq + 1 : 1;
   e.melhor = Math.max(e.melhor, e.seq); e.ultimo = d; e.jogos++;
@@ -255,13 +255,14 @@ let opcoes = [], sel = 0;
 function sugere() {
   const q = limpa($('#campo').value), ul = $('#sugestoes'), usados = partida().palpites, pool = MODOS[modo].pool;
   if (!q) return fechaSugestoes();
-  const nomes = p => [p.nome, ...p.apelidos].map(limpa);
+  const nomes = p => [p.nome, ...(q.length >= 3 ? p.apelidos : [])].map(limpa);
   const peso = p => nomes(p).some(n => n.startsWith(q)) ? 0 : nomes(p).some(n => n.split(' ').some(w => w.startsWith(q))) ? 1 : nomes(p).some(n => n.includes(q)) ? 2 : 9;
   opcoes = pool.filter(p => !usados.includes(p.id) && peso(p) < 9).sort((x, y) => peso(x) - peso(y) || x.nome.localeCompare(y.nome)).slice(0, 6);
   sel = 0; ul.replaceChildren();
   opcoes.forEach((p, i) => {
     const li = document.createElement('li'); li.role = 'option'; li.id = 'op' + i; li.setAttribute('aria-selected', i === 0);
-    li.append(miniatura(p.id), Object.assign(document.createElement('span'), { textContent: p.nome }));
+    if (modo === 'classico') li.append(miniatura(p.id));
+    li.append(Object.assign(document.createElement('span'), { textContent: p.nome }));
     li.onmousedown = e => { e.preventDefault(); chutar(p.id); };
     ul.append(li);
   });
@@ -269,7 +270,7 @@ function sugere() {
   ul.hidden = false; $('#campo').setAttribute('aria-expanded', 'true');
 }
 function fechaSugestoes() { opcoes = []; $('#sugestoes').hidden = true; $('#campo').setAttribute('aria-expanded', 'false'); }
-$('#campo').addEventListener('input', sugere);
+$('#campo').addEventListener('input', () => { Som.tecla(); sugere(); });
 $('#campo').addEventListener('focus', sugere);
 $('#campo').addEventListener('blur', fechaSugestoes);
 $('#campo').addEventListener('keydown', e => {
@@ -306,13 +307,18 @@ function abreAjuda() {
     <p>Todo dia tem um personagem secreto em cada modo. Escreva um nome e escolha na lista.</p>
     <p><b>Clássico:</b> as cores comparam o seu palpite com o secreto.</p>
     <p class="chave"><span class="certo">Correto</span><span class="quase">Parcial</span><span class="errado">Incorreto</span></p>
+    <p>As tentativas são contadas: 5 no Clássico, 3 no Bordão, 4 na Silhueta e no Borrão. A dica só aparece na última.</p>
     <p>Na altura, a seta diz se o secreto é mais alto (↑) ou mais baixo (↓).</p>
     <p><b>Bordão:</b> adivinhe quem fala a frase.<br><b>Silhueta:</b> o contorno se afasta a cada erro.<br><b>Borrão:</b> a imagem fica mais nítida a cada erro.</p>
     <p>O desafio troca à meia-noite de Naviraí. Sem paciência de esperar? Use o treino livre.</p>`;
   $('#janela').showModal();
 }
-$('#b-stats').onclick = abreStats;
-$('#b-ajuda').onclick = abreAjuda;
+$('#b-stats').onclick = () => { Som.janela(); abreStats(); };
+$('#b-ajuda').onclick = () => { Som.janela(); abreAjuda(); };
+const botaoSom = $('#b-som');
+const pintaSom = () => { botaoSom.classList.toggle('mudo', !Som.ligado); botaoSom.setAttribute('aria-pressed', Som.ligado); botaoSom.title = Som.ligado ? 'Desligar o som' : 'Ligar o som'; };
+botaoSom.onclick = () => { Som.alterna(); pintaSom(); };
+pintaSom();
 $('#janela').addEventListener('click', e => { if (e.target === $('#janela') || e.target.closest('.fecha')) $('#janela').close(); });
 
 /* ---------- navegação ---------- */
@@ -330,8 +336,9 @@ function rota() {
   if (h === 'arquivo') mostra('arquivo');
   else { if (MODOS[h]) modo = h; monta(); mostra('jogo'); }
 }
-document.querySelectorAll('.modo').forEach(b => b.onclick = () => trocaModo(b.dataset.modo));
-$('#treino').onclick = () => { treino = !treino; monta(); };
+document.querySelectorAll('.modo').forEach(b => b.onclick = () => { Som.botao(); trocaModo(b.dataset.modo); });
+document.querySelectorAll('.abas a').forEach(b => b.addEventListener('click', () => Som.botao()));
+$('#treino').onclick = () => { Som.botao(); treino = !treino; monta(); };
 addEventListener('hashchange', rota);
 
 /* ---------- arquivo ---------- */

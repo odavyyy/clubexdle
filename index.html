@@ -52,17 +52,19 @@
   <div class="barra-icones">
     <button type="button" id="b-stats" aria-label="Estatísticas"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20v-10"/></svg></button>
     <button type="button" id="treino">Treinar sem limite</button>
+    <button type="button" id="b-som" aria-label="Som"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="ondas" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg></button>
     <button type="button" id="b-ajuda" aria-label="Como jogar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 17v.3"/></svg></button>
   </div>
 
   <section class="pergaminho">
     <h2 id="titulo"></h2>
     <div id="pista"></div>
+    <div id="vidas" aria-hidden="true"></div>
     <p id="aviso" role="status"></p>
   </section>
 
   <form id="busca" autocomplete="off">
-    <input id="campo" type="text" placeholder="Nome do personagem..." aria-label="Nome do personagem" role="combobox" aria-expanded="false" aria-controls="sugestoes">
+    <input id="campo" type="text" placeholder="Nome do personagem..." aria-label="Nome do personagem" role="combobox" spellcheck="false" autocapitalize="off" aria-expanded="false" aria-controls="sugestoes">
     <button type="submit" aria-label="Palpitar"><svg viewBox="0 0 24 24"><path d="M4 4l17 8-17 8 3-8zM7 12h8"/></svg></button>
     <ul id="sugestoes" role="listbox" hidden></ul>
   </form>
@@ -127,6 +129,7 @@
 <dialog id="janela"><button type="button" class="fecha" aria-label="Fechar">×</button><div id="janela-corpo"></div></dialog>
 
 <script src="arte.js"></script>
+<script src="som.js"></script>
 <script src="dados.js"></script>
 <script src="jogo.js"></script>
 </body>

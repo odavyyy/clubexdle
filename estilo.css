@@ -38,6 +38,7 @@ button{font:inherit;cursor:pointer}
 @media (max-width:1040px){.turma,.cenario::after{display:none}}
 
 header,main,footer{position:relative;z-index:1}
+main{z-index:2}
 header{text-align:center;padding:26px 14px 6px}
 .logo{margin:0;font-size:clamp(44px,11vw,78px);letter-spacing:.01em;transform:rotate(-2deg)}
 .logo a{text-decoration:none;color:var(--amarelo);-webkit-text-stroke:10px var(--ameixa);paint-order:stroke fill;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
@@ -65,17 +66,16 @@ svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-l
 
 .pergaminho{background:var(--papel);color:var(--ameixa);border:5px solid var(--ameixa);border-radius:18px;padding:18px 16px;box-shadow:0 10px 0 rgba(0,0,0,.28),inset 0 0 0 4px var(--papel2)}
 .pergaminho h2{font-size:clamp(19px,4.4vw,25px)}
+#vidas{display:flex;gap:6px;justify-content:center;margin-top:10px}
+#vidas i{width:16px;height:16px;border-radius:50%;border:3px solid var(--ameixa);background:#fff}
+#vidas i.certo{background:var(--certo)}#vidas i.errado{background:var(--errado)}
 #aviso{margin:8px 0 0;font-size:14px;color:#5b4a5e;font-weight:600}
 blockquote{margin:6px 0;font:400 clamp(24px,6vw,36px)/1.3 "Special Elite",monospace}
 .pista small{display:block;font-weight:600}
 .quadro{margin:4px auto;width:min(100%,280px);aspect-ratio:1;border-radius:14px;border:4px solid var(--ameixa);background:radial-gradient(120% 80% at 50% 105%,#fff6d6,#cdb9e6);overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
 .quadro svg,.quadro canvas{width:100%;height:100%;object-fit:contain;transform-origin:50% 35%;transition:transform .5s,filter .5s}
 .quadro.escondido *{animation:none !important}
-.pista-classico{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.dica{background:var(--papel2);border-radius:12px;padding:8px 14px;max-width:270px;font-weight:600;font-size:14px}
-.dica summary{cursor:pointer}
-.dica.travada{opacity:.55}.dica.travada summary{cursor:default}
-.dica p{margin:6px 0 0}
+.dica{display:inline-block;background:var(--papel2);border-radius:12px;padding:8px 14px;margin:0;font-weight:600;font-size:14px}
 
 #busca{position:relative;display:flex;gap:8px;margin:18px auto 0;max-width:420px}
 #campo{flex:1;min-width:0;font:600 17px Archivo,sans-serif;padding:13px 16px;border:4px solid var(--ameixa);border-radius:14px;background:#fff;color:var(--ameixa)}
@@ -183,3 +183,4 @@ dialog h2{font-size:20px;padding-right:36px}
 @media (max-width:520px){.rolar{display:block}}
 @media (max-width:520px){table{font-size:11.5px;border-spacing:4px}tbody td{padding:2px}}
 .pista-silhueta .glow{display:none}
+#b-som .x{display:none}#b-som.mudo .x{display:inline}#b-som.mudo .ondas{display:none}
