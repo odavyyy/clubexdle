@@ -1,4 +1,4 @@
-/* Desenhos copiados dos sites irmãos (elenco-clubex, passarex/elenco e registro-1367). Gerado, não editar à mão.
+/* Desenhos copiados dos sites irmãos (elenco-clubex, passarex/elenco e registro-1367).
    Personagens: Os Bacanos (@os_bacanos67). */
 const ArteClubex=(()=>{
 const O='#241726';
