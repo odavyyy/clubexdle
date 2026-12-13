@@ -1,0 +1,17 @@
+svg .br{transform-box:fill-box;transform-origin:50% 100%;animation:br 2.8s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes br{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,1.024)}}
+svg .sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes sway{0%,100%{transform:rotate(-.9deg)}50%{transform:rotate(.9deg)}}
+svg .hop{transform-box:fill-box;transform-origin:50% 100%;animation:hop 1.8s infinite;animation-delay:var(--d,0s)}
+@keyframes hop{0%,50%{transform:translateY(0) scale(1,1);animation-timing-function:ease-out}58%{transform:translateY(0) scale(1.14,.84);animation-timing-function:cubic-bezier(.2,.7,.4,1)}72%{transform:translateY(-38px) scale(.9,1.12);animation-timing-function:cubic-bezier(.6,0,.8,.4)}84%{transform:translateY(0) scale(1.12,.88);animation-timing-function:ease-out}92%{transform:translateY(0) scale(.97,1.04)}100%{transform:translateY(0) scale(1,1)}}
+svg .shhop{transform-box:fill-box;transform-origin:50% 50%;animation:shhop 1.8s infinite;animation-delay:var(--d,0s)}
+@keyframes shhop{0%,50%,100%{transform:scale(1);opacity:1}58%{transform:scale(1.12)}72%{transform:scale(.6);opacity:.5}84%{transform:scale(1.1);opacity:1}}
+svg .float{animation:float 2.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+svg .shfl{transform-box:fill-box;transform-origin:50% 50%;animation:shfl 2.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes shfl{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.72);opacity:.55}}
+svg .glow{transform-box:fill-box;transform-origin:50% 50%;animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.14);opacity:.6}}
+svg .spark{transform-box:fill-box;transform-origin:50% 50%;animation:spark 1.9s ease-in-out infinite;opacity:0}
+@keyframes spark{0%,100%{transform:scale(.2) rotate(0);opacity:0}50%{transform:scale(1) rotate(45deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){svg *{animation:none!important}}

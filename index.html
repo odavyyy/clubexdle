@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clubexdle · Adivinhe o personagem do Clubex e do Passarex</title>
+<meta name="description" content="Jogo diário de adivinhação com os personagens dos Portões do Clubex e do Passarex, d’Os Bacanos. Modos Clássico, Bordão, Silhueta e Borrão.">
+<meta name="theme-color" content="#151230">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://odavyyy.github.io/clubexdle/">
+<meta property="og:title" content="Clubexdle">
+<meta property="og:description" content="Quem é o personagem de hoje? Clubex e Passarex, d’Os Bacanos.">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Archivo:wght@400;600;800&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="arte.css">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="natal.css">
+</head>
+<body>
+<div class="natal" aria-hidden="true"><i class="neve"></i><i class="neve2"></i><i class="fio"></i><i class="luzes"></i><i class="luzes2"></i><b>🎄 Especial de Natal · Boas festas! 🎅</b></div>
+<svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+
+<div class="cenario" aria-hidden="true">
+  <div class="portoes"></div>
+  <div class="turma esq">
+    <span class="b b1" data-boneco="hd"></span><span class="b b2" data-boneco="er"></span><span class="b b3" data-boneco="dx"></span><span class="b b4" data-boneco="ace"></span>
+  </div>
+  <div class="turma dir">
+    <span class="b b1" data-boneco="bq"></span><span class="b b2" data-boneco="px"></span><span class="b b3" data-boneco="co"></span><span class="b b4" data-boneco="pe"></span>
+  </div>
+</div>
+
+<header>
+  <h1 class="logo"><a href="#classico">Clubex<span>dle</span></a></h1>
+  <p>O jogo de adivinhar do Clubex e do Passarex</p>
+  <nav class="abas">
+    <a id="aba-jogo" href="#classico">Jogar</a>
+    <a id="aba-arquivo" href="#arquivo">Arquivo</a>
+  </nav>
+</header>
+
+<main id="tela-jogo">
+  <div class="modos" role="group" aria-label="Modos de jogo">
+    <button type="button" class="modo" data-modo="classico"><svg viewBox="0 0 24 24"><path d="M8.5 8.5a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.2-1.5 2.3v.5"/><path d="M12 18.5v.5"/></svg>Clássico</button>
+    <button type="button" class="modo" data-modo="bordao"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 10.5h.5M12 10.5h.5M16 10.5h.5"/></svg>Bordão</button>
+    <button type="button" class="modo" data-modo="silhueta"><svg viewBox="0 0 24 24"><path class="cheio" d="M8 3h8v5h2v2h-1a5 5 0 0 1-10 0H6V8h2zM5 21c0-4 3-6 7-6s7 2 7 6z"/></svg>Silhueta</button>
+    <button type="button" class="modo" data-modo="borrao"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="8.5" stroke-dasharray="2 3"/></svg>Borrão</button>
+  </div>
+
+  <div class="barra-icones">
+    <button type="button" id="b-stats" aria-label="Estatísticas"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20v-10"/></svg></button>
+    <button type="button" id="treino">Treinar sem limite</button>
+    <button type="button" id="b-ajuda" aria-label="Como jogar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 17v.3"/></svg></button>
+  </div>
+
+  <section class="pergaminho">
+    <h2 id="titulo"></h2>
+    <div id="pista"></div>
+    <p id="aviso" role="status"></p>
+  </section>
+
+  <form id="busca" autocomplete="off">
+    <input id="campo" type="text" placeholder="Nome do personagem..." aria-label="Nome do personagem" role="combobox" aria-expanded="false" aria-controls="sugestoes">
+    <button type="submit" aria-label="Palpitar"><svg viewBox="0 0 24 24"><path d="M4 4l17 8-17 8 3-8zM7 12h8"/></svg></button>
+    <ul id="sugestoes" role="listbox" hidden></ul>
+  </form>
+
+  <section id="fim" class="pergaminho" hidden></section>
+  <div id="tabela"></div>
+  <p id="legenda" class="chave" hidden><span class="certo">Correto</span><span class="quase">Parcial</span><span class="errado">Incorreto</span><span>↑ mais alto · ↓ mais baixo</span></p>
+  <p id="ontem" class="faixa"></p>
+</main>
+
+<main id="tela-arquivo" hidden>
+  <section class="lore">
+    <article class="pergaminho">
+      <h2>Os Portões do Clubex</h2>
+      <p>O lugar mais exclusivo do universo d’Os Bacanos. Pra passar pelos portões são quatro regras:</p>
+      <ol>
+        <li>Ser muito legal.</li>
+        <li>Ter muita aura.</li>
+        <li>Ser uma pessoa distinta.</li>
+        <li>Ser espirituoso, demasiadamente.</li>
+      </ol>
+      <p>Quem decide é o guardião. Ele já sabe. Ele sempre sabe.</p>
+    </article>
+    <article class="noite">
+      <h2>Passarex</h2>
+      <p>Um pássaro do tamanho de uma pessoa, com cabeça de gente, parado ao longe em Naviraí (MS): na beira da avenida, no alto da catedral, debaixo do poste. Não fala. Só assobia: <em>fiu fiu</em>.</p>
+      <ul>
+        <li>O assobio vem antes.</li>
+        <li>Quanto mais você olha, mais ele te nota.</li>
+        <li>Não pinte os olhos dele.</li>
+      </ul>
+      <p>Em “Fiu Fiu, 1491” ele já estava no alto do mastro de uma caravela.</p>
+    </article>
+  </section>
+
+  <h2 class="secao">Assista</h2>
+  <div class="videos">
+    <figure><button type="button" class="video" data-id="_8rrn0imkIQ" data-titulo="Passarex Fiu Fiu, 1491" style="background-image:url(https://i.ytimg.com/vi/_8rrn0imkIQ/hqdefault.jpg)" aria-label="Tocar o curta Passarex Fiu Fiu, 1491"></button><figcaption>O curta “Passarex Fiu Fiu, 1491” (Festival ZOOM IFMS 2026)</figcaption></figure>
+    <figure><button type="button" class="video" data-id="6tqPn_Aw5b8" data-titulo="Trailer do Registro 1367" style="background-image:url(https://i.ytimg.com/vi/6tqPn_Aw5b8/hqdefault.jpg)" aria-label="Tocar o trailer do Registro 1367"></button><figcaption>Trailer do jogo Registro 1367</figcaption></figure>
+  </div>
+
+  <a class="jogo-terror" href="https://odavyyy.github.io/registro-1367/">
+    <b>Registro 1367, o jogo do Passarex</b>
+    <span>Terror grátis no estilo PS1 e fita VHS, no navegador do PC e do celular. Termina nos Portões do Clubex.</span>
+  </a>
+
+  <h2 class="secao">O elenco</h2>
+  <div id="filtro" class="filtro">
+    <button type="button" data-u="" aria-pressed="true">Todo mundo</button>
+    <button type="button" data-u="Clubex" aria-pressed="false">Clubex</button>
+    <button type="button" data-u="Passarex" aria-pressed="false">Passarex</button>
+  </div>
+  <div id="galeria" class="galeria"></div>
+</main>
+
+<footer>
+  <p>Passarex, Clubex e personagens: <a href="https://www.instagram.com/os_bacanos67/">Os Bacanos</a> · feito por <a href="https://www.instagram.com/odavyyy1/">oDavyy</a></p>
+  <p><a href="https://odavyyy.github.io/elenco-clubex/">Elenco do Clubex</a> · <a href="https://odavyyy.github.io/passarex/elenco/">Elenco do Fiu Fiu, 1491</a> · <a href="https://odavyyy.github.io/registro-1367/">Jogo do Passarex</a></p>
+  <p><a href="https://odavyyy.github.io/registro-1367/termos/">Termos de Uso</a> · <a href="https://odavyyy.github.io/registro-1367/privacidade/">Privacidade</a> · <a href="https://odavyyy.github.io/registro-1367/avisos/">Avisos legais</a> · <a href="https://odavyyy.github.io/registro-1367/contato/">Contato e denúncias</a></p>
+</footer>
+
+<dialog id="janela"><button type="button" class="fecha" aria-label="Fechar">×</button><div id="janela-corpo"></div></dialog>
+
+<script src="arte.js"></script>
+<script src="dados.js"></script>
+<script src="jogo.js"></script>
+</body>
+</html>
