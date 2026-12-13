@@ -113,7 +113,7 @@ function monta() {
   $('#aviso').textContent = (treino ? 'Treino livre · ' : '') + (s.fim ? `${s.palpites.length} de ${m.max} tentativas` : restam === 1 ? 'Última chance!' : `Restam ${restam} de ${m.max} tentativas`);
   const vidas = $('#vidas'); vidas.replaceChildren();
   for (let i = 0; i < m.max; i++) vidas.append(Object.assign(document.createElement('i'), { className: i >= s.palpites.length ? '' : s.palpites[i] === a.id ? 'certo' : 'errado' }));
-  $('#treino').textContent = treino ? 'Voltar ao desafio do dia' : 'Treinar sem limite';
+  $('#treino').textContent = treino ? 'Voltar ao desafio do dia' : 'Treino livre';
   const pista = $('#pista'); pista.replaceChildren(); pista.className = 'pista pista-' + modo;
   const erros = s.palpites.filter(id => id !== a.id).length;
   if (modo === 'bordao') {
