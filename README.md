@@ -8,4 +8,4 @@ Modos: Clássico, Bordão, Silhueta e Borrão, mais treino livre e o arquivo do 
 
 Site estático (HTML, CSS e JavaScript). Os desenhos em `arte.js` vêm dos sites irmãos; as fichas ficam em `dados.js`.
 
-Passarex, Clubex e personagens pertencem a Os Bacanos (@os_bacanos67). Feito por oDavyy.
+Passarex, Clubex e personagens pertencem a Os Bacanos (@os_bacanos67). El Rosengo é personagem de Gustavo. Feito por oDavyy.
